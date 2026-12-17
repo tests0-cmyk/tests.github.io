@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CPS Test Pro - Click Speed Counter</title>
+<meta name="claude:search" content="A click speed test (CPS test) with five time modes, a stop button, live stats, a rank with an animal title, a per-second speed chart, saved best scores and recent history. Works on phone and desktop, English and Azerbaijani, light and dark. Similar to clicking speed counters and cps games.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef2f9;--card:#fff;--text:#1e293b;--muted:#64748b;--line:#e2e8f0;--panel:#f8fafc;--acc:#6366f1;--acc2:#06b6d4;--accd:#4338ca;--good:#10b981;--ad:#e2e8f0;--adl:#94a3b8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#151b30;--text:#e8ecf8;--muted:#94a3b8;--line:#263052;--panel:#0f1528;--ad:#1d2645;--adl:#475578}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#151b30;--text:#e8ecf8;--muted:#94a3b8;--line:#263052;--panel:#0f1528;--ad:#1d2645;--adl:#475578}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:linear-gradient(120deg,var(--acc),var(--acc2));color:#fff}
+header h1{font-size:20px;letter-spacing:.5px}
+.tools{display:flex;gap:8px}
+.seg{display:flex;gap:3px;background:rgba(0,0,0,.18);border-radius:10px;padding:3px}
+.seg .tool{background:transparent;padding:5px 10px}
+.seg .tool.on{background:#fff;color:#4338ca}
+.tool{background:rgba(255,255,255,.22);border:0;color:#fff;border-radius:8px;padding:7px 11px;font-weight:700;cursor:pointer}
+.wrap{display:flex;gap:18px;max-width:1150px;width:100%;margin:18px auto;padding:0 14px;align-items:flex-start}
+main{flex:1;min-width:0;background:var(--card);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(0,0,0,.08);text-align:center}
+.modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.mode{padding:8px 15px;border:2px solid var(--acc);background:transparent;color:var(--acc);border-radius:20px;font-weight:700;cursor:pointer;transition:.2s}
+.mode.on,.mode:hover:not(:disabled){background:var(--acc);color:#fff}
+.mode:disabled{opacity:.4;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 4px}
+.st h3{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.st p{font-size:24px;font-weight:800;margin-top:2px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+#pad{position:relative;overflow:hidden;height:260px;border-radius:18px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:0 7px 0 var(--accd);transition:transform .05s,box-shadow .05s,filter .3s}
+#pad:active{transform:translateY(5px);box-shadow:0 2px 0 var(--accd)}
+#pad.done{filter:grayscale(.85) brightness(.9)}
+#pad h2{font-size:28px;pointer-events:none;padding:0 8px}
+#pad p{margin-top:8px;opacity:.92;pointer-events:none;padding:0 12px}
+.rip{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none;animation:rip .5s ease-out forwards}
+@keyframes rip{to{transform:scale(9);opacity:0}}
+#res{display:none;margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+#res .big{font-size:46px;line-height:1.1}
+#res .rank{font-size:20px;font-weight:800;margin:4px 0}
+#res .sub{color:var(--muted);font-size:14px}
+#res .nb{display:inline-block;margin-top:8px;background:var(--good);color:#fff;border-radius:12px;padding:3px 10px;font-size:13px;font-weight:700}
+canvas{width:100%;height:110px;margin-top:12px;display:block}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.btn{padding:11px 22px;border:0;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;color:#fff;background:var(--good)}
+.btn.alt{background:var(--acc)}
+.btn.stop{background:#ef4444;display:none;margin:22px auto 0;width:70%;max-width:260px}
+.hist{margin-top:16px;text-align:left}
+.hist h3{font-size:13px;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.hist li{list-style:none;display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;background:var(--panel);margin-bottom:4px;font-size:14px}
+.ban,.side{background:var(--ad);border:2px dashed var(--adl);border-radius:10px;color:var(--muted);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center}
+.ban{max-width:728px;height:90px;margin:18px auto 0}
+.side{width:300px;min-height:250px;position:sticky;top:18px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:20000}
+#toast.on{opacity:1}
+#ad{position:fixed;inset:0;background:rgba(8,12,28,.94);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;color:#fff}
+.adbox{position:relative;width:100%;max-width:560px;height:340px;max-height:80%;background:#1a2342;border:2px dashed #475578;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#adx{position:absolute;top:-16px;right:-12px;width:42px;height:42px;border:0;border-radius:50%;background:#ef4444;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#adx:disabled{background:#64748b;cursor:not-allowed}
+@media (max-width:760px){.wrap{flex-direction:column;margin:10px auto}main{width:100%;padding:14px}.side{width:100%;min-height:110px;position:static}#pad{height:230px}.st p{font-size:20px}header h1{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ CPS Test Pro</h1>
+  <div class="tools"><span class="seg"><button type="button" class="tool" id="langEn">EN</button><button type="button" class="tool" id="langAz">AZ</button></span><button type="button" class="tool" id="themeBtn">🌓</button></div>
+</header>
+
+<div class="wrap">
+<main>
+  <div class="modes" id="modes">
+    <button class="mode" data-t="1">1s</button><button class="mode on" data-t="5">5s</button>
+    <button class="mode" data-t="10">10s</button><button class="mode" data-t="30">30s</button>
+    <button class="mode" data-t="60">60s</button>
+  </div>
+  <div class="stats">
+    <div class="st"><h3 data-i="time">Time</h3><p id="tm">5.00</p></div>
+    <div class="st"><h3 data-i="clicks">Clicks</h3><p id="ck">0</p></div>
+    <div class="st"><h3>CPS</h3><p id="cp">0.00</p></div>
+    <div class="st"><h3 data-i="best">Best</h3><p id="bs">–</p></div>
+  </div>
+  <div class="bar"><i id="pg"></i></div>
+
+  <div id="pad" role="button" tabindex="0">
+    <h2 id="pt"></h2><p id="ps"></p>
+  </div>
+  <button type="button" class="btn stop" id="stopb" data-i="stop">⏹ Stop</button>
+
+  <section id="res">
+    <div class="big" id="re">🚀</div>
+    <div class="rank" id="rk"></div>
+    <div class="sub" id="rs"></div>
+    <span class="nb" id="nb" style="display:none"></span>
+    <canvas id="cv"></canvas>
+    <div class="btns">
+      <button class="btn" id="again" data-i="again">Try again</button>
+      <button class="btn alt" id="share" data-i="share">Copy result</button>
+    </div>
+  </section>
+
+  <div class="hist"><h3 data-i="recent">Recent results</h3><ul id="hl"></ul></div>
+  <div class="ban">AD SPACE 2 (728x90)</div>
+</main>
+<aside class="side">AD SPACE 1<br>(300x250)</aside>
+</div>
+
+<div id="ad"><div class="adbox"><button id="adx" disabled>2</button>
+  <h2>SPONSORED AD</h2><p style="margin-top:10px;color:#94a3b8" data-i="adtxt">Close the ad to continue.</p></div></div>
+<div id="toast"></div>
+
+<script>
+const L={
+en:{stop:"⏹ Stop",stopped:"Test stopped",time:"Time",clicks:"Clicks",best:"Best",again:"Try again",share:"Copy result",recent:"Recent results",
+ start:"Tap here to start",sub:"The timer starts on your first click",go:"GO GO GO!",goSub:"Click as fast as you can!",
+ done:"Time’s up!",adtxt:"Close the ad to continue.",nb:"🏆 New best!",copied:"Result copied",fail:"Could not copy",
+ ranks:["Snail","Turtle","Rabbit","Cheetah","Lightning","Rocket"],res:(c,n,d)=>c+" clicks in "+d+"s",
+ sh:(s,d,r)=>"I clicked "+s+" CPS in "+d+"s ("+r+") on CPS Test Pro. Can you beat me?",empty:"No results yet"},
+az:{stop:"⏹ Dayandır",stopped:"Test dayandırıldı",time:"Vaxt",clicks:"Klik",best:"Rekord",again:"Yenidən",share:"Nəticəni kopyala",recent:"Son nəticələr",
+ start:"Başlamaq üçün toxun",sub:"Vaxt ilk kliklə başlayır",go:"DAVAM ET!",goSub:"Ən sürətli kliklə!",
+ done:"Vaxt bitdi!",adtxt:"Davam etmək üçün reklamı bağlayın.",nb:"🏆 Yeni rekord!",copied:"Nəticə kopyalandı",fail:"Kopyalamaq alınmadı",
+ ranks:["Ilbiz","Tısbağa","Dovşan","Bəbir","Şimşək","Raket"],res:(c,n,d)=>d+" saniyədə "+c+" klik",
+ sh:(s,d,r)=>"CPS Test Pro-da "+d+" saniyədə "+s+" CPS vurdum ("+r+"). Məni keçə bilərsən?",empty:"Hələ nəticə yoxdur"}};
+const EM=["🐌","🐢","🐇","🐆","⚡","🚀"],TH=[3,5,7,9,12];
+const $=id=>document.getElementById(id);
+let lang="en";
+let dur=5,clicks=0,run=false,fin=false,t0=0,iv,stamps=[],tests=0,nextAd=2,hist=[],mem={},last=null;
+
+function sget(k){try{const v=localStorage.getItem(k);return v===null?mem[k]:v}catch(e){return mem[k]}}
+function sset(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+function bestOf(d){const v=parseFloat(sget("cps:best:"+d));return isNaN(v)?null:v}
+function showBest(){const b=bestOf(dur);$("bs").textContent=b===null?"–":b.toFixed(2)}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}
+
+function applyLang(){
+  document.documentElement.lang=lang;$("langEn").classList.toggle("on",lang==="en");$("langAz").classList.toggle("on",lang==="az");
+  document.querySelectorAll(".mode").forEach(b=>{b.textContent=b.dataset.t+(lang==="az"?" san":"s")});
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=L[lang][e.dataset.i]);
+  if(!run&&!fin){$("pt").textContent=L[lang].start;$("ps").textContent=L[lang].sub}
+  else if(run){$("pt").textContent=L[lang].go;$("ps").textContent=L[lang].goSub}
+  if(fin&&last)showResult();
+  renderHist();
+}
+function renderHist(){
+  const u=$("hl");u.innerHTML="";
+  if(!hist.length){const li=document.createElement("li");li.textContent=L[lang].empty;u.appendChild(li);return}
+  hist.forEach(h=>{const li=document.createElement("li");
+    const a=document.createElement("span");a.textContent=EM[h.r]+" "+h.d+"s";
+    const b=document.createElement("b");b.textContent=h.s.toFixed(2)+" CPS";
+    li.append(a,b);u.appendChild(li)});
+}
+
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".mode").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");dur=+b.dataset.t;reset();
+}));
+function lock(v){$("stopb").style.display=v?"block":"none"}
+
+function hit(e){
+  if(fin)return;
+  if(!run)start();
+  const el=(Date.now()-t0)/1000;
+  if(el>=dur){finish();return}
+  clicks++;stamps.push(el);
+  $("ck").textContent=clicks;
+  if(el>0)$("cp").textContent=(clicks/el).toFixed(2);
+  if(e&&e.clientX!==undefined){
+    const r=$("pad").getBoundingClientRect(),s=document.createElement("span");
+    s.className="rip";s.style.left=(e.clientX-r.left)+"px";s.style.top=(e.clientY-r.top)+"px";
+    $("pad").appendChild(s);setTimeout(()=>s.remove(),520);
+  }
+}
+$("pad").addEventListener("pointerdown",e=>{e.preventDefault();hit(e)});
+$("pad").addEventListener("keydown",e=>{if((e.code==="Space"||e.code==="Enter")&&!e.repeat){e.preventDefault();hit()}});
+
+function start(){
+  run=true;lock(true);t0=Date.now();
+  $("pt").textContent=L[lang].go;$("ps").textContent=L[lang].goSub;
+  iv=setInterval(()=>{
+    const el=(Date.now()-t0)/1000,left=dur-el;
+    if(left<=0){finish();return}
+    $("tm").textContent=left.toFixed(2);
+    $("cp").textContent=(clicks/Math.max(el,.05)).toFixed(2);
+    $("pg").style.width=(el/dur*100)+"%";
+  },20);
+}
+
+function finish(){
+  if(fin)return;
+  clearInterval(iv);run=false;fin=true;lock(false);
+  $("tm").textContent="0.00";$("pg").style.width="100%";
+  const s=clicks/dur;$("cp").textContent=s.toFixed(2);
+  let r=TH.findIndex(t=>s<t);if(r<0)r=5;
+  const prev=bestOf(dur);const isNew=clicks>0&&(prev===null||s>prev);
+  if(isNew){sset("cps:best:"+dur,String(s))}
+  showBest();
+  last={s,r,c:clicks,d:dur,isNew,stamps:stamps.slice()};
+  hist.unshift({s,r,d:dur});hist=hist.slice(0,5);
+  $("pad").classList.add("done");
+  $("pt").textContent=L[lang].done;$("ps").textContent="";
+  showResult();renderHist();
+  tests++;
+  if(tests>=nextAd){tests=0;nextAd=2+Math.floor(Math.random()*2);showAd()}
+}
+
+function showResult(){
+  const x=last;$("res").style.display="block";
+  $("re").textContent=EM[x.r];$("rk").textContent=L[lang].ranks[x.r];
+  $("rs").textContent=x.s.toFixed(2)+" CPS · "+L[lang].res(x.c,0,x.d);
+  const nb=$("nb");nb.style.display=x.isNew?"inline-block":"none";nb.textContent=L[lang].nb;
+  requestAnimationFrame(()=>draw(x));
+}
+
+function draw(x){
+  const cv=$("cv"),dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  cv.width=w*dpr;cv.height=h*dpr;
+  const c=cv.getContext("2d");c.scale(dpr,dpr);c.clearRect(0,0,w,h);
+  const n=10,sz=x.d/n,b=new Array(n).fill(0);
+  x.stamps.forEach(t=>{b[Math.min(n-1,Math.floor(t/sz))]++});
+  const v=b.map(k=>k/sz),mx=Math.max(1,...v),gap=6,bw=(w-gap*(n+1))/n;
+  const cs=getComputedStyle(document.documentElement);
+  const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,"#06b6d4");g.addColorStop(1,"#6366f1");
+  v.forEach((q,i)=>{const bh=Math.max(2,(q/mx)*(h-8));
+    c.fillStyle=g;c.beginPath();
+    const px=gap+i*(bw+gap),py=h-bh;
+    c.roundRect?c.roundRect(px,py,bw,bh,4):c.rect(px,py,bw,bh);c.fill()});
+}
+
+$("again").addEventListener("click",reset);
+$("stopb").addEventListener("click",()=>{reset();toast(L[lang].stopped)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&run){reset();toast(L[lang].stopped)}});
+$("share").addEventListener("click",async()=>{
+  if(!last)return;
+  const txt=L[lang].sh(last.s.toFixed(2),last.d,L[lang].ranks[last.r]);
+  try{await navigator.clipboard.writeText(txt);toast(L[lang].copied)}catch(e){
+    try{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+      const ok=document.execCommand("copy");ta.remove();toast(ok?L[lang].copied:L[lang].fail)}catch(e2){toast(L[lang].fail)}}
+});
+
+function reset(){
+  clearInterval(iv);run=false;fin=false;clicks=0;stamps=[];lock(false);
+  $("tm").textContent=dur.toFixed(2);$("ck").textContent="0";$("cp").textContent="0.00";
+  $("pg").style.width="0";$("pad").classList.remove("done");
+  $("res").style.display="none";showBest();
+  $("pt").textContent=L[lang].start;$("ps").textContent=L[lang].sub;
+}
+
+function showAd(){
+  $("ad").style.display="flex";let n=2;const b=$("adx");b.disabled=true;b.textContent=n;
+  const t=setInterval(()=>{n--;if(n<=0){clearInterval(t);b.textContent="X";b.disabled=false}else b.textContent=n},1000);
+}
+$("adx").addEventListener("click",()=>{$("ad").style.display="none"});
+
+[["en","langEn"],["az","langAz"]].forEach(([k,id])=>$(id).addEventListener("click",()=>{if(lang===k)return;lang=k;sset("cps:lang",lang);applyLang();toast(k==="az"?"Azərbaycan dili":"English")}));
+$("themeBtn").addEventListener("click",()=>{
+  const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme=dk?"light":"dark";if(fin&&last)draw(last);
+});
+
+{const sv=sget("cps:lang");lang=(sv==="az"||sv==="en")?sv:((navigator.language||"en").toLowerCase().startsWith("az")?"az":"en")}
+reset();applyLang();showAd();
+</script>
+</body>
+</html>
