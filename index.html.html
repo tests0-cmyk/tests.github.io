@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klaviatura Testi – düymələrini onlayn yoxla</title>
+<meta name="description" content="Pulsuz onlayn klaviatura testi. Hər düyməni bas, işıq yansa düymə işləyir. Numpad, F-düymələri, Shift, Ctrl, Space – hamısını yoxla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@700;900&display=swap">
+
+<!-- ═══ GOOGLE ADSENSE: aşağıdakı sətri açın, ca-pub-XXXXXXXXXXXXXXXX əvəzinə öz ID-nizi yazın ═══
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<style>
+:root{--bg:#0d0820;--panel:#17102f;--line:#2e2563;--text:#e9e4ff;--muted:#9a91cf;--u:1}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a1166 0,transparent 60%),var(--bg);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif}
+a{color:#ff7ad9}
+.shell{display:grid;grid-template-columns:1fr;gap:20px;max-width:1500px;margin:0 auto;padding:16px}
+@media(min-width:1480px){.shell{grid-template-columns:300px minmax(0,1fr) 300px}}
+.rail{display:none}
+@media(min-width:1480px){.rail{display:block;position:sticky;top:16px;align-self:start}}
+.ad{position:relative;display:grid;place-items:center;margin:0 auto;max-width:100%;border:1px dashed var(--line);border-radius:10px;background:repeating-linear-gradient(135deg,#120a28 0 12px,#150c2e 12px 24px);color:var(--muted);font-size:12px;text-align:center}
+.ad small{position:absolute;top:4px;left:8px;opacity:.6}
+.ad-lb{width:728px;min-height:90px}.ad-sky{width:300px;min-height:250px}.ad-rect{width:336px;min-height:280px}
+@media(max-width:760px){.ad-lb{width:320px;min-height:100px}}
+h1{font:900 clamp(28px,5vw,56px)/1.05 Unbounded,sans-serif;margin:18px 0 8px;letter-spacing:-.02em;background:linear-gradient(90deg,#ff4d8d,#ffb347,#5cf2c3,#6ea8ff,#c77dff,#ff4d8d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.lead{color:var(--muted);margin:0 0 20px;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.stat{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font:700 28px/1.1 Unbounded,sans-serif}
+.stat span{color:var(--muted);font-size:13px}
+.bar{height:6px;border-radius:9px;background:#0b0618;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4d8d,#5cf2c3);transition:width .2s}
+.scroller{overflow-x:auto;padding:26px 6px 34px}
+.kbwrap{position:relative;min-width:860px;container-type:inline-size;padding:16px;border-radius:22px;background:#0f0a25;border:1px solid var(--line)}
+.kbwrap::before{content:"";position:absolute;inset:-6px;z-index:-1;border-radius:28px;background:conic-gradient(from 0deg,#ff4d8d,#ffb347,#5cf2c3,#6ea8ff,#c77dff,#ff4d8d);filter:blur(22px);opacity:.55;animation:spin 8s linear infinite}
+@keyframes spin{to{filter:blur(22px) hue-rotate(360deg)}}
+.kb{display:grid;grid-template-columns:repeat(92,1fr);grid-template-rows:repeat(6,calc(100cqw/23.3))}
+.k{margin:3px;border-radius:9px;border:1px solid var(--line);background:#1a1338;color:#a79fe0;display:grid;place-items:center;font-size:clamp(9px,1.25cqw,14px);font-weight:600;box-shadow:0 3px 0 #08051a;user-select:none;transition:background .08s,transform .08s,box-shadow .12s}
+.k.tested{--c:hsl(var(--h) 90% 62%);background:hsl(var(--h) 60% 20%);border-color:var(--c);color:#fff;box-shadow:0 3px 0 hsl(var(--h) 60% 10%),0 0 14px hsl(var(--h) 90% 55%/.45)}
+.k.down{background:hsl(var(--h) 95% 62%);color:#12062e;transform:translateY(3px);box-shadow:0 0 28px hsl(var(--h) 100% 60%)}
+.row{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){.row{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{font:700 15px/1.2 Unbounded,sans-serif;margin:0 0 12px}
+.big{font:900 40px/1 Unbounded,sans-serif;min-height:44px;word-break:break-all}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0}
+dt{color:var(--muted)}dd{margin:0;font-weight:600}
+#log{list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
+#log li{padding:3px 0;border-bottom:1px solid #231a4a}
+#log b{color:var(--text)}
+button{font:700 14px Manrope,sans-serif;color:#12062e;background:linear-gradient(90deg,#ff4d8d,#ffb347);border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+button:focus-visible{outline:3px solid #5cf2c3;outline-offset:2px}
+#done{display:none;margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#12351f;border:1px solid #2bd673;color:#9bffc4}
+.seo{margin-top:28px;color:#c8c0f0;max-width:75ch}
+.seo h2{font:700 20px/1.3 Unbounded,sans-serif;color:var(--text)}
+footer{margin:30px 0 10px;text-align:center;color:var(--muted);font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:14px 0 0}
+.tools>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tools button{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:6px 12px;font-size:13px}
+.tools button.on{background:linear-gradient(90deg,#ff4d8d,#ffb347);color:#12062e;border-color:transparent}
+#vol{width:110px;accent-color:#ff4d8d}
+@media(prefers-reduced-motion:reduce){h1,.kbwrap::before{animation:none}.k{transition:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail"><div class="ad ad-sky"><small data-i="ad">Reklam</small>
+    <script>
+  atOptions = {
+    'key' : '31303efb171a88ba18acb83d7d6fa1d5',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/31303efb171a88ba18acb83d7d6fa1d5"></script>
+    </div></aside>
+
+  <main>
+    <div class="ad ad-lb"><small data-i="ad">Reklam</small>
+      <script>
+  atOptions = {
+    'key' : '31303efb171a88ba18acb83d7d6fa1d5',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/31303efb171a88ba18acb83d7d6fa1d5"></script>
+      </div>
+
+    <div class="tools"><div role="group" aria-label="Language"><button type="button" data-l="az">AZ</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button><button type="button" data-l="fr">FR</button><button type="button" data-l="tr">TR</button></div><div><button type="button" id="snd" aria-pressed="true"></button><input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume"></div></div>
+    <h1 data-i="h1">Klaviatura Testi</h1>
+    <p class="lead" data-i="lead">Klaviaturada istənilən düyməni bas. Düymə yanırsa, işləyir. Hamısını yandır və ya sınıq düyməni tap.</p>
+
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b id="cnt">0 / 0</b><span data-i="st1">yoxlanılmış düymə</span><div class="bar"><i id="bar"></i></div></div>
+      <div class="stat"><b id="held">0</b><span data-i="st2">eyni anda basılı</span></div>
+      <div class="stat"><b id="maxh">0</b><span data-i="st3">rekord (eyni anda)</span></div>
+      <div class="stat"><button id="reset" type="button" data-i="reset">Sıfırla</button></div>
+    </div>
+
+    <div class="scroller"><div class="kbwrap"><div class="kb" id="kb" aria-label="Virtual klaviatura"></div></div></div>
+    <div id="done">🎉 <span data-i="done">Əla! Bütün düymələr işləyir.</span></div>
+
+    <div class="row" style="margin-top:8px">
+      <section class="card">
+        <h2 data-i="c1">Son basılan düymə</h2>
+        <div class="big" id="bigkey" data-i="press">Bas…</div>
+        <dl>
+          <dt>key</dt><dd id="i-key">–</dd>
+          <dt>code</dt><dd id="i-code">–</dd>
+          <dt>keyCode</dt><dd id="i-kc">–</dd>
+          <dt data-i="loct">Yer</dt><dd id="i-loc">–</dd>
+        </dl>
+      </section>
+      <section class="card">
+        <h2 data-i="c2">Son hadisələr</h2>
+        <ol id="log"><li class="empty" data-i="none">Hələ heç nə basılmayıb.</li></ol>
+      </section>
+    </div>
+
+    <div class="ad ad-rect" style="margin-top:22px"><small data-i="ad">Reklam</small>
+      <script>
+  atOptions = {
+    'key' : '31303efb171a88ba18acb83d7d6fa1d5',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/31303efb171a88ba18acb83d7d6fa1d5"></script>
+      </div>
+
+    <article class="seo">
+      <h2 data-i="s1h">Klaviatura necə yoxlanılır?</h2>
+      <p data-i="s1p">Bu səhifə brauzerdə açıq olarkən klaviaturadakı hər düyməni bas. Düymə ekranda yanır və rəngini saxlayır, beləliklə hansı düymələri yoxladığını görürsən. Heç nə yazılmırsa, düymə ya sıradan çıxıb, ya da çirklənib.</p>
+      <h2 data-i="s2h">Yeni klaviatura alanda nəyi yoxlamaq lazımdır?</h2>
+      <p data-i="s2p">Bütün düymələrin basıldığını, Shift, Ctrl və Alt kimi modifikator düymələrin sağ və sol tərəfdə ayrıca işlədiyini, numpad-dəki Enter-in əsas Enter-dən fərqləndiyini yoxla. Oyun klaviaturası üçün bir neçə düyməni eyni anda bas və yuxarıdakı rekord sayğacına bax.</p>
+      <h2 data-i="s3h">Bəzi düymələr yanmır</h2>
+      <p data-i="s3p">Fn düyməsi və parlaqlıq, səs kimi multimedia düymələri çox vaxt brauzerə ötürülmür. Bu normaldır. Notebook-da Win düyməsi və Print Screen sistem tərəfindən tutula bilər.</p>
+    </article>
+
+    <footer><span data-i="copy">© Klaviatura Testi</span> · <a href="/mexfilik.html" data-i="priv">Məxfilik siyasəti</a> · <a href="/elaqe.html" data-i="contact">Əlaqə</a></footer>
+  </main>
+
+  <aside class="rail"><div class="ad ad-sky"><small data-i="ad">Reklam</small>
+    <script>
+  atOptions = {
+    'key' : '31303efb171a88ba18acb83d7d6fa1d5',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/31303efb171a88ba18acb83d7d6fa1d5"></script>
+    </div></aside>
+</div>
+
+<script>
+const BLOCKS=[
+[0,[
+"Escape:Esc _1 F1 F2 F3 F4 _.5 F5 F6 F7 F8 _.5 F9 F10 F11 F12",
+"Backquote:` 1 2 3 4 5 6 7 8 9 0 Minus:- Equal:= Backspace:⌫:2",
+"Tab:Tab:1.5 Q W E R T Y U I O P BracketLeft:[ BracketRight:] Backslash:\\:1.5",
+"CapsLock:Caps:1.75 A S D F G H J K L Semicolon:; Quote:' Enter:Enter:2.25",
+"ShiftLeft:Shift:2.25 Z X C V B N M Comma:, Period:. Slash:/ ShiftRight:Shift:2.75",
+"ControlLeft:Ctrl:1.25 MetaLeft:Win:1.25 AltLeft:Alt:1.25 Space:Space:6.25 AltRight:Alt:1.25 MetaRight:Win:1.25 ContextMenu:☰:1.25 ControlRight:Ctrl:1.25"]],
+[15.5,[
+"PrintScreen:PrtSc ScrollLock:ScrLk Pause:Pause",
+"Insert:Ins Home:Home PageUp:PgUp",
+"Delete:Del End:End PageDown:PgDn","",
+"_1 ArrowUp:↑",
+"ArrowLeft:← ArrowDown:↓ ArrowRight:→"]],
+[19.2,[
+"",
+"NumLock:Num NumpadDivide:/ NumpadMultiply:* NumpadSubtract:-",
+"N7 N8 N9 NumpadAdd:+:1:2",
+"N4 N5 N6 _1",
+"N1 N2 N3 NumpadEnter:Ent:1:2",
+"Numpad0:0:2 NumpadDecimal:. _1"]]
+];
+const kb=document.getElementById('kb'),map={};
+function parse(t){
+  if(t[0]==='_')return{sp:+t.slice(1)};
+  if(/^[A-Z]$/.test(t))return{c:'Key'+t,l:t,w:1,h:1};
+  if(/^\d$/.test(t))return{c:'Digit'+t,l:t,w:1,h:1};
+  if(/^F\d+$/.test(t))return{c:t,l:t,w:1,h:1};
+  if(/^N\d$/.test(t))return{c:'Numpad'+t[1],l:t[1],w:1,h:1};
+  const a=t.split(':');return{c:a[0],l:a[1],w:+a[2]||1,h:+a[3]||1};
+}
+let n=0;
+BLOCKS.forEach(([x0,rows])=>rows.forEach((r,ri)=>{
+  let x=x0;
+  r.split(' ').filter(Boolean).forEach(t=>{
+    const k=parse(t);
+    if(k.sp){x+=k.sp;return}
+    const d=document.createElement('div');
+    d.className='k';d.textContent=k.l;
+    d.style.cssText='--h:'+((n++*37)%360)+';grid-column:'+(Math.round(x*4)+1)+'/span '+Math.round(k.w*4)+';grid-row:'+(ri+1)+'/span '+k.h;
+    kb.appendChild(d);map[k.c]=d;x+=k.w;
+  });
+}));
+const total=Object.keys(map).length,tested=new Set(),held=new Set();
+let maxHeld=0;
+const $=id=>document.getElementById(id);
+const locs=['Standart','Sol','Sağ','Numpad'];
+function stats(){
+  $('cnt').textContent=tested.size+' / '+total;
+  $('bar').style.width=(tested.size/total*100)+'%';
+  $('held').textContent=held.size;
+  $('maxh').textContent=maxHeld;
+  $('done').style.display=tested.size===total?'block':'none';
+}
+addEventListener('keydown',e=>{
+  e.preventDefault();
+  const el=map[e.code];
+  if(el){el.classList.add('down','tested');tested.add(e.code);held.add(e.code)}
+  maxHeld=Math.max(maxHeld,held.size);
+  if(!e.repeat){snd(1,e.code);
+    $('bigkey').removeAttribute('data-i');$('bigkey').textContent=e.key===' '?'Space':e.key;
+    $('i-key').textContent=JSON.stringify(e.key);
+    $('i-code').textContent=e.code+(el?'':' ('+t('nomap')+')');
+    $('i-kc').textContent=e.keyCode;
+    $('i-loc').textContent=t('loc'+e.location)||'–';
+    const li=document.createElement('li');
+    li.innerHTML='<b></b> <span data-i="pressed"></span>';li.firstChild.textContent=e.code;li.lastChild.textContent=t('pressed');
+    const log=$('log');
+    if(log.firstChild&&log.firstChild.classList.contains('empty'))log.innerHTML='';
+    log.prepend(li);while(log.children.length>7)log.lastChild.remove();
+  }
+  stats();
+});
+addEventListener('keyup',e=>{
+  e.preventDefault();
+  const el=map[e.code];if(el)el.classList.remove('down');
+  held.delete(e.code);snd(0,e.code);stats();
+});
+addEventListener('blur',()=>{held.clear();document.querySelectorAll('.k.down').forEach(k=>k.classList.remove('down'));stats()});
+$('reset').addEventListener('click',()=>{
+  tested.clear();held.clear();maxHeld=0;
+  document.querySelectorAll('.k').forEach(k=>k.classList.remove('tested','down'));
+  $('bigkey').dataset.i='press';$('bigkey').textContent=t('press');
+  ['i-key','i-code','i-kc','i-loc'].forEach(i=>$(i).textContent='–');
+  $('log').innerHTML='<li class="empty" data-i="none"></li>';$('log').firstChild.textContent=t('none');
+  stats();$('reset').blur();
+});
+/* ---------- Languages ---------- */
+const T={az:{},
+en:{title:'Keyboard Test – check your keys online',h1:'Keyboard Test',lead:'Press any key on your keyboard. If it lights up, it works. Light them all up, or find the one that is broken.',st1:'keys tested',st2:'held at once',st3:'record (at once)',reset:'Reset',done:'Great! All keys work.',c1:'Last key pressed',c2:'Recent events',press:'Press a key…',none:'Nothing pressed yet.',pressed:'pressed',loct:'Location',ad:'Ad',s1h:'How do I test my keyboard?',s1p:'Keep this page open and press every key on your keyboard. Each key lights up on screen and keeps its colour, so you can see which keys you have already tested. If nothing registers, the key is broken or dirty.',s2h:'What should I check on a new keyboard?',s2p:'Check that every key registers, that modifier keys such as Shift, Ctrl and Alt work separately on the left and right, and that the numpad Enter is told apart from the main Enter. For a gaming keyboard, press several keys at once and watch the record counter above.',s3h:'Some keys do not light up',s3p:'The Fn key and multimedia keys such as brightness and volume are usually not passed to the browser. This is normal. On laptops the Win key and Print Screen may be captured by the system.',priv:'Privacy policy',contact:'Contact',copy:'© Keyboard Test',sound:'Sound',loc0:'Standard',loc1:'Left',loc2:'Right',loc3:'Numpad',nomap:'not on the map'},
+ru:{title:'Тест клавиатуры – проверьте клавиши онлайн',h1:'Тест клавиатуры',lead:'Нажимайте любые клавиши. Если клавиша загорелась, она работает. Зажгите все или найдите сломанную.',st1:'клавиш проверено',st2:'зажато одновременно',st3:'рекорд (одновременно)',reset:'Сбросить',done:'Отлично! Все клавиши работают.',c1:'Последняя клавиша',c2:'Последние события',press:'Нажмите клавишу…',none:'Пока ничего не нажато.',pressed:'нажата',loct:'Расположение',ad:'Реклама',s1h:'Как проверить клавиатуру?',s1p:'Оставьте эту страницу открытой и нажмите каждую клавишу. Клавиша загорается на экране и сохраняет цвет, поэтому видно, какие уже проверены. Если ничего не происходит, клавиша сломана или загрязнена.',s2h:'Что проверить в новой клавиатуре?',s2p:'Убедитесь, что срабатывают все клавиши, что Shift, Ctrl и Alt работают отдельно слева и справа, а Enter на цифровом блоке отличается от основного. Для игровой клавиатуры нажмите несколько клавиш сразу и следите за рекордом выше.',s3h:'Некоторые клавиши не загораются',s3p:'Клавиша Fn и мультимедийные клавиши, например яркость и громкость, обычно не передаются браузеру. Это нормально. На ноутбуках клавиши Win и Print Screen может перехватывать система.',priv:'Политика конфиденциальности',contact:'Контакты',copy:'© Тест клавиатуры',sound:'Звук',loc0:'Основная',loc1:'Левая',loc2:'Правая',loc3:'Цифровой блок',nomap:'нет на схеме'},
+fr:{title:'Test de clavier – vérifiez vos touches en ligne',h1:'Test de clavier',lead:'Appuyez sur n’importe quelle touche. Si elle s’allume, elle fonctionne. Allumez-les toutes ou trouvez celle qui est cassée.',st1:'touches testées',st2:'maintenues en même temps',st3:'record (en même temps)',reset:'Réinitialiser',done:'Parfait ! Toutes les touches fonctionnent.',c1:'Dernière touche',c2:'Événements récents',press:'Appuyez sur une touche…',none:'Rien n’a encore été pressé.',pressed:'pressée',loct:'Emplacement',ad:'Publicité',s1h:'Comment tester son clavier ?',s1p:'Gardez cette page ouverte et appuyez sur chaque touche. La touche s’allume à l’écran et garde sa couleur, vous voyez donc celles déjà testées. Si rien ne s’affiche, la touche est défectueuse ou encrassée.',s2h:'Que vérifier sur un nouveau clavier ?',s2p:'Vérifiez que toutes les touches répondent, que Maj, Ctrl et Alt fonctionnent séparément à gauche et à droite, et que la touche Entrée du pavé numérique se distingue de l’Entrée principale. Pour un clavier gaming, appuyez sur plusieurs touches à la fois et regardez le record ci-dessus.',s3h:'Certaines touches ne s’allument pas',s3p:'La touche Fn et les touches multimédias, comme la luminosité ou le volume, ne sont généralement pas transmises au navigateur. C’est normal. Sur un portable, la touche Win et Impr. écran peuvent être interceptées par le système.',priv:'Politique de confidentialité',contact:'Contact',copy:'© Test de clavier',sound:'Son',loc0:'Standard',loc1:'Gauche',loc2:'Droite',loc3:'Pavé num.',nomap:'absente de la carte'},
+tr:{title:'Klavye Testi – tuşlarını çevrimiçi kontrol et',h1:'Klavye Testi',lead:'Klavyendeki herhangi bir tuşa bas. Tuş yanıyorsa çalışıyordur. Hepsini yak ya da bozuk olanı bul.',st1:'test edilen tuş',st2:'aynı anda basılı',st3:'rekor (aynı anda)',reset:'Sıfırla',done:'Harika! Tüm tuşlar çalışıyor.',c1:'Son basılan tuş',c2:'Son olaylar',press:'Bir tuşa bas…',none:'Henüz hiçbir şey basılmadı.',pressed:'basıldı',loct:'Konum',ad:'Reklam',s1h:'Klavye nasıl test edilir?',s1p:'Bu sayfa açıkken klavyedeki her tuşa bas. Tuş ekranda yanar ve rengini korur, böylece hangilerini test ettiğini görürsün. Hiçbir şey algılanmıyorsa tuş bozuk ya da kirlidir.',s2h:'Yeni klavyede nelere bakmalı?',s2p:'Tüm tuşların çalıştığını, Shift, Ctrl ve Alt gibi tuşların sol ve sağda ayrı çalıştığını, nümerik tuş takımındaki Enter’ın ana Enter’dan ayırt edildiğini kontrol et. Oyuncu klavyesi için aynı anda birkaç tuşa bas ve yukarıdaki rekor sayacına bak.',s3h:'Bazı tuşlar yanmıyor',s3p:'Fn tuşu ile parlaklık, ses gibi multimedya tuşları genellikle tarayıcıya iletilmez. Bu normaldir. Dizüstü bilgisayarlarda Win ve Print Screen tuşlarını sistem yakalayabilir.',priv:'Gizlilik politikası',contact:'İletişim',copy:'© Klavye Testi',sound:'Ses',loc0:'Standart',loc1:'Sol',loc2:'Sağ',loc3:'Sayısal',nomap:'haritada yok'}};
+document.querySelectorAll('[data-i]').forEach(e=>T.az[e.dataset.i]=e.textContent);
+Object.assign(T.az,{title:'Klaviatura Testi – düymələrini onlayn yoxla',pressed:'basıldı',sound:'Səs',loc0:'Standart',loc1:'Sol',loc2:'Sağ',loc3:'Numpad',nomap:'xəritədə yoxdur'});
+let lang='az';
+try{const sv=localStorage.getItem('kt-lang');if(sv&&T[sv])lang=sv}catch(_){}
+const t=k=>(T[lang]&&T[lang][k])||T.en[k]||'';
+function apply(){
+  document.documentElement.lang=lang;document.title=t('title');
+  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  updSnd();
+}
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{
+  lang=b.dataset.l;try{localStorage.setItem('kt-lang',lang)}catch(_){}
+  apply();b.blur();
+}));
+
+/* ---------- Mechanical ASMR sound ---------- */
+let ac,master,nb,soundOn=true;
+function initAudio(){
+  if(ac)return;
+  ac=new(window.AudioContext||window.webkitAudioContext)();
+  master=ac.createGain();master.gain.value=$('vol').value/100;
+  const comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ac.destination);
+  nb=ac.createBuffer(1,Math.floor(ac.sampleRate*.08),ac.sampleRate);
+  const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+function snd(down,code){
+  if(!soundOn)return;
+  initAudio();if(ac.state==='suspended')ac.resume();
+  const t0=ac.currentTime,r=.92+Math.random()*.16,a=down?1:.45,
+    big=/^(Space|Enter|NumpadEnter|Backspace|ShiftLeft|ShiftRight|CapsLock|Tab)$/.test(code);
+  const s=ac.createBufferSource();s.buffer=nb;
+  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=(down?3200:4300)*r;bp.Q.value=1.4;
+  const g1=ac.createGain();g1.gain.setValueAtTime(.55*a,t0);g1.gain.exponentialRampToValueAtTime(.001,t0+(down?.04:.022));
+  s.connect(bp);bp.connect(g1);g1.connect(master);s.start(t0);s.stop(t0+.08);
+  const o=ac.createOscillator();o.type='sine';
+  const f=(big?85:140)*r*(down?1:1.3);
+  o.frequency.setValueAtTime(f*1.9,t0);o.frequency.exponentialRampToValueAtTime(f,t0+.03);
+  const g2=ac.createGain();g2.gain.setValueAtTime(.001,t0);g2.gain.linearRampToValueAtTime(.95*a,t0+.004);
+  g2.gain.exponentialRampToValueAtTime(.001,t0+(big?.17:.11));
+  o.connect(g2);g2.connect(master);o.start(t0);o.stop(t0+.2);
+}
+function updSnd(){
+  const b=$('snd');b.textContent=(soundOn?'🔊 ':'🔇 ')+t('sound');
+  b.setAttribute('aria-pressed',soundOn);b.classList.toggle('on',soundOn);
+}
+$('snd').addEventListener('click',()=>{soundOn=!soundOn;updSnd();if(soundOn)snd(1,'KeyA');$('snd').blur()});
+$('vol').addEventListener('input',()=>{if(master)master.gain.value=$('vol').value/100});
+$('vol').addEventListener('change',()=>{$('vol').blur()});
+apply();
+stats();
+</script>
+</body>
+</html>
